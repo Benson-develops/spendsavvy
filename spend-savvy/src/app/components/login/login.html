@@ -1,5 +1,15 @@
 <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-    <input type="email" formControlName="email">
-    <input type="password" formControlName="password">
+    <div>
+        <label for="email">Email Id</label>
+        <input id="email" type="email" formControlName="email">
+        <small *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['required']">Email Id is required</small>
+        <small *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['email']">Email a valid email</small>
+    </div>
+    <div>
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password">
+        <small *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']">Password is required</small>
+        <small *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</small>
+    </div>
     <button type="submit">Login</button>
 </form>
