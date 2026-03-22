@@ -1,26 +1,34 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Auth {
-  login(credentials: any): Observable<any> {
-    const { email, password } = credentials;
-    if (email === 'admin@mail.com' && password === 'pass@123') {
-      const token = 'dummy-jwt-token';
-      localStorage.setItem('token', token);
-      return of({ success: true });
-    } else {
-      return of({ success: false});
-    }
+  private baseUrl = 'http://localhost:5000/api/auth';
+  constructor(private http: HttpClient) {}
+  login(data: any) {
+    return this.http.post(`${this.baseUrl}/login`, data);
   }
 
-  isLoggedIn(): boolean {
-    return !!localStorage.getItem('token');
+  refreshToken(refreshToken: string) {
+    return this.http.post(`${this.baseUrl}/refresh`, { refreshToken });
+  }
+
+  saveTokens(access:string, refresh: string) {
+    localStorage.setItem('accessToken', access);
+    localStorage.setItem('refreshToken', refresh);
+  }
+
+  getAccessToken() {
+    return localStorage.getItem('accessToken');
+  }
+
+  getRefreshToken() {
+    return localStorage.getItem('refreshToken');
   }
 
   logout() {
-    localStorage.removeItem('token');
+    localStorage.clear();
   }
 }

@@ -35,22 +35,10 @@ export class Login {
       this.loginForm.markAllAsTouched();
       return;
     }
-    // const { email, password } = this.loginForm.value;
-
-    // if(email === 'admin@mail.com' && password === 'pass@123') {
-    //   this.router.navigate(['/dashboard'])
-    // } else {
-    //   this.loginForm.markAllAsTouched();
-    //   this.toastr.error('Invalid email or password');
-    // }
-    this.auth.login(this.loginForm.value).subscribe(res => {
-      if(res.success) {
-        this.toastr.success('Login successful');
-        this.router.navigate(['/dashboard']);
-      } else {
-        this.loginForm.markAllAsTouched();
-        this.toastr.error('Invalid email or password');
-      }
+    this.auth.login(this.loginForm.value).subscribe((res: any) => {
+      this.auth.saveTokens(res.accessToken, res.refreshToken);
+      this.router.navigate(['/home']);
+      this.toastr.success('Login successful');
     });
   }
 }
