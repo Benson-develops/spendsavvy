@@ -1,15 +1,17 @@
-<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+<a href="/register">Register</a>
+<form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
     <div>
         <label for="email">Email Id</label>
-        <input id="email" type="email" formControlName="email">
-        <small *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['required']">Email Id is required</small>
-        <small *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['email']">Email a valid email</small>
+        <input id="email" type="email" name="email" [(ngModel)]="loginData.email" #email="ngModel" required>
+        <small *ngIf="email.touched && email.errors?.['required']">Email Id is required</small>
+        <small *ngIf="email.touched && email.errors?.['email']">Email a valid email</small>
     </div>
     <div>
         <label for="password">Password</label>
-        <input id="password" type="password" formControlName="password">
-        <small *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']">Password is required</small>
-        <small *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</small>
+        <input id="password" type="password" name="password" [(ngModel)]="loginData.password" #password="ngModel" required minlength="6">
+        <small *ngIf="password.touched && password.errors?.['required']">Password is required</small>
+        <small *ngIf="password.touched && password.errors?.['minlength']">Password must be at least 6 characters</small>
     </div>
     <button type="submit">Login</button>
+
 </form>

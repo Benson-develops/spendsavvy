@@ -1,6 +1,4 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { Auth } from '../../auth';
 
 @Component({
   selector: 'app-dashboard',
@@ -9,8 +7,5 @@ import { Auth } from '../../auth';
   styleUrl: './dashboard.scss',
 })
 export class Dashboard {
-  constructor(
-    private auth: Auth,
-    private router: Router
-  ) {}
+
 }

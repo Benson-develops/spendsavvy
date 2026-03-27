@@ -1,3 +1,19 @@
-<p>main-layout works!</p>
-
-<a (click)="logout()">Logout</a>
+<main>
+    <header>
+        <app-toolbar></app-toolbar>
+    </header>
+    <section>
+        @if (router.url === '/home') {
+            <app-dashboard></app-dashboard>
+        }
+        @else if (router.url === '/expenses') {
+            <app-expenses></app-expenses>
+        }
+        @else if (router.url === '/reports') {
+            <app-reports></app-reports>
+        }
+        @else if (router.url === '/categories') {
+            <app-categories></app-categories>
+        }
+    </section>
+</main>

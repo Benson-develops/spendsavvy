@@ -15,6 +15,10 @@ export class Auth {
     return this.http.post(`${this.baseUrl}/refresh`, { refreshToken });
   }
 
+  getUserbyId(uuid: string) {
+    return this.http.get(`${this.baseUrl}/user/${uuid}`);
+  }
+
   saveTokens(access:string, refresh: string) {
     localStorage.setItem('accessToken', access);
     localStorage.setItem('refreshToken', refresh);

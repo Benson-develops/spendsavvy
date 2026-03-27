@@ -1,0 +1,35 @@
+<div class="back-btn">
+    <button (click)="goBack()">Return to Login</button>
+</div>
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <div>
+        <label for="firstname">First Name</label>
+        <input id="firstname" type="firstname" formControlName="firstname">
+        <small *ngIf="registerForm.get('firstname')?.touched && registerForm.get('firstname')?.errors?.['required']">First Name is required</small>
+    </div>
+    <div>
+        <label for="lastname">Last Name</label>
+        <input id="lastname" type="lastname" formControlName="lastname">
+        <small *ngIf="registerForm.get('lastname')?.touched && registerForm.get('lastname')?.errors?.['required']">Last Name is required</small>
+    </div>
+    <div>
+        <label for="email">Email Id</label>
+        <input id="email" type="email" formControlName="email">
+        <small *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['required']">Email is required</small>
+        <small *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['email']">Invalid email format</small>
+    </div>
+    <div>
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password">
+        <small *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['required']">Password is required</small>
+        <small *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['weakPassword']">Password is weak</small>
+    </div>
+    <div>
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword">
+        <small *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['required']">Confirm Password is required</small>
+        <small *ngIf="registerForm?.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched">Passwords do not match</small>
+
+    </div>
+    <button type="submit" [disabled]="registerForm.pristine">Sign Up</button>
+</form>

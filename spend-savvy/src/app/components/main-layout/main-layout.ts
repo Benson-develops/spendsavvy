@@ -1,20 +1,20 @@
 import { Component } from '@angular/core';
-import { Auth } from '../../auth';
+import { Toolbar } from '../toolbar/toolbar';
 import { Router } from '@angular/router';
+import { Dashboard } from '../modules/dashboard/dashboard';
+import { Expenses } from '../modules/expenses/expenses';
+import { Categories } from '../modules/categories/categories';
+import { Reports } from '../modules/reports/reports';
+
 
 @Component({
   selector: 'app-main-layout',
-  imports: [],
+  imports: [Toolbar, Dashboard, Expenses, Reports, Categories],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss',
 })
 export class MainLayout {
-    constructor(
-    private auth: Auth,
-    private router: Router
+  constructor(
+    public router: Router
   ) {}
-    logout() {
-    this.auth.logout();
-    this.router.navigate(['/login']);
-  }
 }
